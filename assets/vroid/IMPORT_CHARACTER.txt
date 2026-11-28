@@ -1,0 +1,34 @@
+VRoid character import slot
+==========================
+
+The game will use this file automatically when it exists:
+    assets/vroid/mc_character.glb
+
+Until then it keeps using assets/mc_character.glb.
+
+Current source files
+--------------------
+- AfterTheDead_Hero.vroid: editable VRoid Studio project.
+- AfterTheDead_Hero.vrm: VRM 1.0 export.
+
+The current VRoid version has near-black hair, golden-brown eyes, a dark top,
+and dark trousers. It is a first in-game model pass; its outfit still needs a
+proper jacket, white shirt, and sneaker detailing to match the reference.
+
+Import and movement
+-------------------
+The VRM must be converted to GLB in Blender with the VRM add-on, then saved as
+mc_character.glb in this folder. Keep the avatar upright, roughly 1.7-1.9 m
+tall, with its feet at ground level. Add or retarget Idle, Run, and SwordAttack
+actions and attach the sword to the right hand after checking the imported rig.
+Until the GLB is present, the game continues using its current animated hero.
+
+Attribution
+-----------
+The VRM export requires attribution to "After the Dead" under the selected
+VRM Public License settings. Preserve that credit in game materials if the
+avatar is redistributed.
+
+Keep the .vroid source project and original .vrm export next to the GLB so the
+character can be edited later. The game-facing filename must stay
+mc_character.glb.

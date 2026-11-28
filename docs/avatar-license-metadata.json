@@ -1,0 +1,17 @@
+{
+  "name": "The Reborn",
+  "authors": [
+    "After the Dead"
+  ],
+  "thumbnailImage": 20,
+  "licenseUrl": "https://vrm.dev/licenses/1.0/",
+  "avatarPermission": "onlySeparatelyLicensedPerson",
+  "allowExcessivelyViolentUsage": false,
+  "allowExcessivelySexualUsage": false,
+  "commercialUsage": "personalProfit",
+  "allowPoliticalOrReligiousUsage": false,
+  "allowAntisocialOrHateUsage": false,
+  "creditNotation": "required",
+  "allowRedistribution": true,
+  "modification": "allowModificationRedistribution"
+}

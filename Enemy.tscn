@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemy.gd" id="1_enemy"]
+
+[sub_resource type="CapsuleShape3D" id="EnemyCapsuleShape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="EnemyCapsuleMesh"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="EnemyMaterial"]
+albedo_color = Color(0.78, 0.12, 0.12, 1)
+
+[node name="Raider" type="CharacterBody3D"]
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("EnemyCapsuleShape")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("EnemyCapsuleMesh")
+material_override = SubResource("EnemyMaterial")

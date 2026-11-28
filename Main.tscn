@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://ggtvwkrggi64"]
+
+[ext_resource type="Script" uid="uid://bvktmqja4h85f" path="res://cyrus.gd" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://dmsxdjjxqdqp1" path="res://game_manager.gd" id="2_manager"]
+[ext_resource type="Script" uid="uid://bjy43388gwvo3" path="res://mobile_controls.gd" id="3_touch"]
+[ext_resource type="Texture2D" uid="uid://8kj22mhlg81o" path="res://assets/environments/beemo_battlefield.png" id="4_cm0pq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2rg51"]
+size = Vector2(50, 50)
+
+[sub_resource type="StandardMaterial3D" id="Material_deadlands_ground"]
+albedo_color = Color(0.105, 0.095, 0.11, 1)
+metallic = 0.08
+roughness = 0.96
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_33b57"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_33b57"]
+size = Vector3(50, 0.2, 50)
+
+[node name="Main" type="Node3D" unique_id=1275804053]
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1454024035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041594744, 0.025431156, 0.0068883896)
+mesh = SubResource("PlaneMesh_2rg51")
+surface_material_override/0 = SubResource("Material_deadlands_ground")
+
+[node name="cyrus" type="CharacterBody3D" parent="." unique_id=1590600564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("1_glv2v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cyrus" unique_id=1362564896]
+shape = SubResource("CapsuleShape3D_33b57")
+
+[node name="Body" type="Node3D" parent="cyrus" unique_id=1665955909]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="cyrus" unique_id=1236892105]
+transform = Transform3D(1, 0, 0, 0, 0.9063078, -0.4226183, 0, 0.4226183, 0.9063078, 0, 1.5, 0)
+spring_length = 4.4
+
+[node name="Camera3D" type="Camera3D" parent="cyrus/SpringArm3D" unique_id=75497501]
+transform = Transform3D(1, 0, 0, 0, 1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0)
+current = true
+fov = 70.0
+
+[node name="ground body" type="StaticBody3D" parent="." unique_id=254548394]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground body" unique_id=1793633753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_33b57")
+
+[node name="GameManager" type="Node" parent="." unique_id=354302126]
+script = ExtResource("2_manager")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=245474705]
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=1979389920]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 850.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Qin Feng HP: 100    Enemy HP: 100
+WASD move  |  Shift run  |  Space jump  |  J attack"
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=367085666]
+offset_left = 20.0
+offset_top = 68.0
+offset_right = 320.0
+offset_bottom = 84.0
+value = 100.0
+show_percentage = false
+
+[node name="WaveLabel" type="Label" parent="HUD" unique_id=1199629044]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.78, 0.31, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "RUINED GATE  |  WAVE 1 / 3"
+horizontal_alignment = 2
+
+[node name="StoryLabel" type="Label" parent="HUD" unique_id=1576939819]
+offset_left = 20.0
+offset_top = 118.0
+offset_right = 800.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "STORY  Find the raider at the ruined gate."
+
+[node name="ObjectiveLabel" type="Label" parent="HUD" unique_id=624672907]
+offset_left = 20.0
+offset_top = 232.0
+offset_right = 900.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.72, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 17
+text = "OBJECTIVE  Choose MAIN, then enter Level 1."
+autowrap_mode = 2
+
+[node name="LevelLabel" type="Label" parent="HUD" unique_id=1458249855]
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 760.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.68, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "LEVEL 1  |  XP 0 / 100"
+
+[node name="TouchControls" type="Control" parent="HUD" unique_id=281683712]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_touch")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1583750072]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=651290559]
+transform = Transform3D(0.9995048, 0.03142031, 0.0017345846, -0.031446, 0.9993506, 0.017589895, -0.001180796, -0.017635748, 0.9998438, 3.3764572, 2.0556364, 7.7172117)
+offset = Vector2(10, 0)
+texture = ExtResource("4_cm0pq")

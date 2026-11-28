@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://projectile.gd" id="1_projectile"]
+
+[sub_resource type="SphereShape3D" id="ProjectileShape"]
+radius = 0.16
+
+[sub_resource type="BoxMesh" id="BoltMesh"]
+size = Vector3(0.11, 0.11, 0.72)
+
+[sub_resource type="StandardMaterial3D" id="BoltMaterial"]
+albedo_color = Color(0.3, 0.85, 1, 1)
+emission_enabled = true
+emission = Color(0.12, 0.55, 1, 1)
+emission_energy_multiplier = 2.0
+
+[node name="RaiderBolt" type="Area3D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_projectile")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ProjectileShape")
+
+[node name="BoltMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoltMesh")
+material_override = SubResource("BoltMaterial")

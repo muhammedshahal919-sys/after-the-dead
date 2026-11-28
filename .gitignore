@@ -1,0 +1,40 @@
+# Godot-generated caches
+.godot/
+*.translation
+# Local account configuration and saved data
+account_backend.cfg
+.env
+.env.*
+!.env.example
+player_profile.cfg
+player_account.cfg
+# Exported builds, templates and signing material
+/build/*
+!/build/.gdignore
+export_templates/
+*.apk
+*.aab
+*.idsig
+*.pck
+*.exe
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+export_credentials.cfg
+# Editor, modelling backups and temporary files
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+feature_profiles/
+script_templates/
+text_editor_themes/
+

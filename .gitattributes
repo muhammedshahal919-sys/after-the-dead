@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png -text
+*.glb -text
+*.blend -text
+*.vrm -text
+*.vroid -text
+
